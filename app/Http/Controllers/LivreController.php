@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Livre;
 use App\Models\Categorie;
+use App\Http\Requests\LivreRequest;
 
 class LivreController extends Controller
 {
@@ -71,5 +72,49 @@ class LivreController extends Controller
             'query' => $query,
             'total' => $livres->count()
         ]);
+    }
+
+    /**
+     * Montrer le formulaire de création
+     */
+    public function create()
+    {
+        $livre = new Livre();
+        return view('livres.create', compact('livre'));
+    }
+
+    /**
+     * Stocke un nouveau livre
+     */
+    public function store(LivreRequest $request)
+    {
+        Livre::create($request->validated());
+        return redirect()->route('livres.index')->with('success', 'Livre créé avec succès.');
+    }
+
+    /**
+     * Montrer le formulaire d'édition
+     */
+    public function edit(Livre $livre)
+    {
+        return view('livres.edit', compact('livre'));
+    }
+
+    /**
+     * Mettre à jour un livre
+     */
+    public function update(LivreRequest $request, Livre $livre)
+    {
+        $livre->update($request->validated());
+        return redirect()->route('livres.index')->with('success', 'Livre mis à jour.');
+    }
+
+    /**
+     * Supprimer un livre
+     */
+    public function destroy(Livre $livre)
+    {
+        $livre->delete();
+        return redirect()->route('livres.index')->with('success', 'Livre supprimé.');
     }
 }

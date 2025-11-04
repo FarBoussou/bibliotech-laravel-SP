@@ -15,8 +15,8 @@ use App\Http\Controllers\LivreController;
 | - Contrôleurs
 */
 
-Route::get('/test-debug', function () { 
-    return 'Laravel fonctionne !'; 
+Route::get('/test-debug', function () {
+    return 'Laravel fonctionne !';
 });
 
 // 1. Accueil - Route simple
@@ -45,3 +45,12 @@ Route::get('/demo/hello/{nom?}', function ($nom = 'Étudiant') {
 Route::get('/test', function () {
     return '<h1>Test Laravel fonctionne !</h1><p>Si vous voyez ce message, Laravel fonctionne.</p>';
 })->name('test');
+
+// Routes resource partielles pour la Séance 3 (create/store/edit/update/destroy)
+Route::resource('livres', LivreController::class)->only([
+    'create',
+    'store',
+    'edit',
+    'update',
+    'destroy'
+]);
